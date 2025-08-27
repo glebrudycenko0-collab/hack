@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система взлома</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #000;
+            color: #0f0;
+            overflow: hidden;
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+        }
+        
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                rgba(0, 255, 0, 0) 0%, 
+                rgba(0, 255, 0, 0.1) 50%, 
+                rgba(0, 255, 0, 0) 100%);
+            background-size: 100% 8px;
+            pointer-events: none;
+            z-index: 1000;
+            animation: scanline 8s linear infinite;
+        }
+        
+        @keyframes scanline {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100vh; }
+        }
+        
+        .glitch {
+            position: relative;
+        }
+        
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #f00;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #00f;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            10% { clip: rect(112px, 9999px, 76px, 0); }
+            20% { clip: rect(85px, 9999px, 77px, 0); }
+            30% { clip: rect(27px, 9999px, 97px, 0); }
+            40% { clip: rect(64px, 9999px, 98px, 0); }
+            50% { clip: rect(61px, 9999px, 85px, 0); }
+            60% { clip: rect(99px, 9999px, 114px, 0); }
+            70% { clip: rect(34px, 9999px, 115px, 0); }
+            80% { clip: rect(98px, 9999px, 129px, 0); }
+            90% { clip: rect(43px, 9999px, 96px, 0); }
+            100% { clip: rect(82px, 9999px, 64px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 119px, 0); }
+            10% { clip: rect(79px, 9999px, 66px, 0); }
+            20% { clip: rect(75px, 9999px, 21px, 0); }
+            30% { clip: rect(48px, 9999px, 126px, 0); }
+            40% { clip: rect(115px, 9999px, 6px, 0); }
+            50% { clip: rect(25px, 9999px, 54px, 0); }
+            60% { clip: rect(100px, 9999px, 103px, 0); }
+            70% { clip: rect(76px, 9999px, 107px, 0); }
+            80% { clip: rect(106px, 9999px, 13px, 0); }
+            90% { clip: rect(15px, 9999px, 75px, 0); }
+            100% { clip: rect(37px, 9999px, 117px, 0); }
+        }
+        
+        .terminal {
+            border: 1px solid #0f0;
+            box-shadow: 0 0 10px #0f0, inset 0 0 10px #0f0;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(to right, #0f0, #0a0);
+            transition: width 0.1s linear;
+        }
+        
+        .blink {
+            animation: blink 1s step-end infinite;
+        }
+        
+        @keyframes blink {
+            from, to { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body><div class="matrix-bg" id="matrix"></div>
+    <div class="scanline"></div>
+    
+    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+        <div class="w-full max-w-2xl mx-auto">
+            <div class="terminal bg-black bg-opacity-90 p-6 rounded-lg">
+                <div class="flex items-center mb-4">
+                    <h1 class="glitch text-xl md:text-2xl font-bold" data-text="SYSTEM HACK v3.1.7">SYSTEM HACK v3.1.7</h1>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="flex items-center text-sm mb-1">
+                        <span class="text-green-500 mr-2">root@hack:~$</span>
+                        <span class="blink">_</span>
+                    </div>
+                    <div class="text-xs md:text-sm mb-4 h-40 overflow-y-auto" id="terminal-output">
+                        <p>> Initializing hacking sequence...</p>
+                        <p>> Bypassing firewall...</p>
+                        <p>> Establishing secure connection...</p>
+                        <p>> Ready for hack attempt.</p>
+                    </div>
+                    
+                    <div class="mb-4 hidden" id="progress-container">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span>HACKING PROGRESS</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2">
+                            <div class="progress-bar h-2 rounded-full" id="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden" id="result-container">
+                        <div class="border-t border-green-900 my-4"></div>
+                        <div class="text-green-400 text-sm" id="hack-result"></div>
+                    </div>
+                </div>
+                
+                <button 
+                    id="hack-button"
+                    class="w-full py-3 px-6 bg-green-900 hover:bg-green-800 text-green-100 font-bold rounded-md border border-green-700 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
+                >
+                    <i class="fas fa-lock-open mr-2"></i> INITIATE HACK SEQUENCE
+                </button>
+            </div>
+            
+            <div class="text-xs text-green-900 text-center mt-4">
+                <p>WARNING: Unauthorized access is prohibited. Use at your own risk.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Matrix background effect
+            const canvas = document.createElement('canvas');
+            canvas.id = 'matrix-canvas';
+            document.getElementById('matrix').appendChild(canvas);
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+            const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const nums = '0123456789';
+            const symbols = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~';
+            
+            const alphabet = katakana + latin + nums + symbols;
+            
+            const fontSize = 16;
+            const columns = canvas.width / fontSize;
+            
+            const rainDrops = [];
+            
+            for (let x = 0; x < columns; x++) {
+                rainDrops[x] = 1;
+            }
+            
+            const draw = () => {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#0f0';
+                ctx.font = fontSize + 'px monospace';for (let i = 0; i < rainDrops.length; i++) {
+                    const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                    ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                    
+                    if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        rainDrops[i] = 0;
+                    }
+                    rainDrops[i]++;
+                }
+            };
+            
+            setInterval(draw, 30);
+            
+            // Hack button functionality
+            const hackButton = document.getElementById('hack-button');
+            const terminalOutput = document.getElementById('terminal-output');
+            const progressContainer = document.getElementById('progress-container');
+            const progressBar = document.getElementById('progress-bar');
+            const progressPercent = document.getElementById('progress-percent');
+            const resultContainer = document.getElementById('result-container');
+            const hackResult = document.getElementById('hack-result');
+            
+            hackButton.addEventListener('click', function() {
+                // Disable button during hack
+                hackButton.disabled = true;
+                hackButton.classList.remove('hover:scale-105', 'hover:bg-green-800');
+                hackButton.classList.add('opacity-50', 'cursor-not-allowed');
+                
+                // Show progress bar
+                progressContainer.classList.remove('hidden');
+                
+                // Add initial messages
+                addTerminalMessage("> Initiating brute force attack...");
+                addTerminalMessage("> Scanning for vulnerabilities...");
+                
+                // Random hack time between 5-10 seconds
+                const hackTime = Math.floor(Math.random() * 5000) + 5000;
+                let progress = 0;
+                const intervalTime = hackTime / 100;
+                
+                const hackInterval = setInterval(() => {
+                    progress += 1;
+                    progressBar.style.width = progress + '%';
+                    progressPercent.textContent = progress + '%';
+                    
+                    // Random terminal updates during hack
+                    if (progress % 10 === 0) {
+                        const randomMessages = [
+                            "> Bypassing security protocols...",
+                            "> Injecting malicious payload...",
+                            "> Decrypting credentials...",
+                            "> Accessing restricted files...",
+                            "> Overriding authentication...",
+                            "> Exploiting zero-day vulnerability...",
+                            "> Establishing backdoor connection..."
+                        ];
+                        addTerminalMessage(randomMessages[Math.floor(Math.random() * randomMessages.length)]);
+                    }
+                    
+                    if (progress >= 100) {
+                        clearInterval(hackInterval);
+                        finishHack();
+                    }
+                }, intervalTime);
+            });
+            
+            function addTerminalMessage(message) {
+                const p = document.createElement('p');
+                p.textContent = message;
+                terminalOutput.appendChild(p);
+                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+            }
+            
+            function finishHack() {
+                addTerminalMessage("> Hack sequence completed!");
+                
+                // Random success/failure
+                const isSuccess = Math.random() > 0.3;
+                
+                setTimeout(() => {
+                    resultContainer.classList.remove('hidden');
+                    
+                    if (isSuccess) {
+                        hackResult.innerHTML = `
+                            <p class="text-green-400">SUCCESS! SYSTEM COMPROMISED</p><p class="mt-2">Access level: <span class="text-yellow-400">ROOT</span></p>
+                            <p>Credentials extracted: <span class="text-yellow-400">admin:${generateRandomString(12)}</span></p>
+                            <p class="mt-2">>> <span class="underline cursor-pointer">Download sensitive data</span></p>
+                            <p>>> <span class="underline cursor-pointer">Establish persistent connection</span></p>
+                        `;
+                    } else {
+                        hackResult.innerHTML = `
+                            <p class="text-red-400">HACK FAILED!</p>
+                            <p class="mt-2">Security systems detected intrusion attempt.</p>
+                            <p>Trace initiated - covering tracks...</p>
+                            <p class="mt-2 text-yellow-400">Recommendation: Change IP and try again later.</p>
+                        `;
+                    }
+                    
+                    // Reset button after delay
+                    setTimeout(() => {
+                        hackButton.disabled = false;
+                        hackButton.classList.remove('opacity-50', 'cursor-not-allowed');
+                        hackButton.classList.add('hover:scale-105', 'hover:bg-green-800');
+                        progressContainer.classList.add('hidden');
+                        progressBar.style.width = '0%';
+                        progressPercent.textContent = '0%';
+                    }, 3000);
+                }, 1000);
+            }
+            
+            function generateRandomString(length) {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+                let result = '';
+                for (let i = 0; i < length; i++) {
+                    result += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return result;
+            }
+            
+            // Responsive adjustments
+            window.addEventListener('resize', function() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        });
+    </script>
+</body>
+</html>
